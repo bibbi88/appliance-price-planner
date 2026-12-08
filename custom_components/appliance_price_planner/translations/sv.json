@@ -1,0 +1,122 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Lägg till maskin",
+        "data": {
+          "name": "Namn",
+          "price_entity": "Elprissensor (Nordpool)",
+          "washdata_device": "WashData-enhet (valfri)",
+          "earliest_start": "Tidigaste start",
+          "latest_finish": "Senast klar",
+          "step_minutes": "Söksteg"
+        },
+        "data_description": {
+          "washdata_device": "Program och deras inlärda effektkurvor läses från denna WashData-maskin. Lämna tomt för manuell längd och energi."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Inställningar",
+        "data": {
+          "price_entity": "Elprissensor (Nordpool)",
+          "washdata_device": "WashData-enhet (valfri)",
+          "step_minutes": "Söksteg"
+        },
+        "data_description": {
+          "washdata_device": "Program och deras inlärda effektkurvor läses från denna WashData-maskin. Lämna tomt för manuell längd och energi."
+        }
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "program": {
+        "name": "Program"
+      }
+    },
+    "time": {
+      "earliest_start": {
+        "name": "Tidigaste start"
+      },
+      "latest_finish": {
+        "name": "Senast klar"
+      }
+    },
+    "number": {
+      "manual_duration": {
+        "name": "Manuell programlängd"
+      },
+      "manual_energy": {
+        "name": "Manuell programenergi"
+      }
+    },
+    "sensor": {
+      "best_start": {
+        "name": "Bästa start"
+      },
+      "best_finish": {
+        "name": "Bästa sluttid"
+      },
+      "start_delay": {
+        "name": "Startfördröjning"
+      },
+      "estimated_cost": {
+        "name": "Beräknad kostnad"
+      },
+      "cost_at_earliest": {
+        "name": "Kostnad vid tidigaste start"
+      },
+      "savings": {
+        "name": "Besparing"
+      },
+      "program_energy": {
+        "name": "Programenergi"
+      }
+    },
+    "binary_sensor": {
+      "start_now": {
+        "name": "Starta nu"
+      }
+    }
+  },
+  "services": {
+    "find_best_start": {
+      "name": "Hitta bästa starttid",
+      "description": "Beräknar den billigaste starttiden för ett program och returnerar resultatet.",
+      "fields": {
+        "price_entity": {
+          "name": "Prissensor",
+          "description": "Nordpool-sensor med raw_today/raw_tomorrow."
+        },
+        "program_entity": {
+          "name": "WashData-programsensor",
+          "description": "En WashData 'Antal cykler för profil …'-sensor."
+        },
+        "duration_minutes": {
+          "name": "Längd",
+          "description": "Används om ingen programsensor anges."
+        },
+        "energy_kwh": {
+          "name": "Energi",
+          "description": "Används om ingen programsensor anges."
+        },
+        "earliest_start": {
+          "name": "Tidigaste start",
+          "description": "Standard: nu."
+        },
+        "latest_finish": {
+          "name": "Senast klar",
+          "description": "Standard: så långt priser är kända."
+        },
+        "step_minutes": {
+          "name": "Steg",
+          "description": "Minuter mellan testade starttider."
+        }
+      }
+    }
+  }
+}

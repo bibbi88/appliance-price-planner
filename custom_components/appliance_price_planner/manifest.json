@@ -1,0 +1,18 @@
+{
+  "domain": "appliance_price_planner",
+  "name": "Appliance Price Planner",
+  "after_dependencies": [
+    "nordpool",
+    "ha_washdata"
+  ],
+  "codeowners": [
+    "@bibbi88"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/bibbi88/appliance-price-planner",
+  "integration_type": "device",
+  "iot_class": "calculated",
+  "requirements": [],
+  "version": "0.1.0",
+  "issue_tracker": "https://github.com/bibbi88/appliance-price-planner/issues"
+}

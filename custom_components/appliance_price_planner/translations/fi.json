@@ -1,0 +1,122 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Lisää laite",
+        "data": {
+          "name": "Nimi",
+          "price_entity": "Sähkön hintasensori (Nordpool)",
+          "washdata_device": "WashData-laite (valinnainen)",
+          "earliest_start": "Aikaisin aloitus",
+          "latest_finish": "Viimeistään valmis",
+          "step_minutes": "Hakuväli"
+        },
+        "data_description": {
+          "washdata_device": "Ohjelmat ja niiden opitut tehokäyrät luetaan tästä WashData-laitteesta. Jätä tyhjäksi käyttääksesi manuaalista kestoa ja energiaa."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Asetukset",
+        "data": {
+          "price_entity": "Sähkön hintasensori (Nordpool)",
+          "washdata_device": "WashData-laite (valinnainen)",
+          "step_minutes": "Hakuväli"
+        },
+        "data_description": {
+          "washdata_device": "Ohjelmat ja niiden opitut tehokäyrät luetaan tästä WashData-laitteesta. Jätä tyhjäksi käyttääksesi manuaalista kestoa ja energiaa."
+        }
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "program": {
+        "name": "Ohjelma"
+      }
+    },
+    "time": {
+      "earliest_start": {
+        "name": "Aikaisin aloitus"
+      },
+      "latest_finish": {
+        "name": "Viimeistään valmis"
+      }
+    },
+    "number": {
+      "manual_duration": {
+        "name": "Manuaalinen ohjelman kesto"
+      },
+      "manual_energy": {
+        "name": "Manuaalinen ohjelman energia"
+      }
+    },
+    "sensor": {
+      "best_start": {
+        "name": "Paras aloitus"
+      },
+      "best_finish": {
+        "name": "Paras valmistumisaika"
+      },
+      "start_delay": {
+        "name": "Aloitusviive"
+      },
+      "estimated_cost": {
+        "name": "Arvioitu hinta"
+      },
+      "cost_at_earliest": {
+        "name": "Hinta aikaisimmalla aloituksella"
+      },
+      "savings": {
+        "name": "Säästö"
+      },
+      "program_energy": {
+        "name": "Ohjelman energia"
+      }
+    },
+    "binary_sensor": {
+      "start_now": {
+        "name": "Aloita nyt"
+      }
+    }
+  },
+  "services": {
+    "find_best_start": {
+      "name": "Etsi paras aloitusaika",
+      "description": "Laskee ohjelman halvimman aloitusajan ja palauttaa tuloksen.",
+      "fields": {
+        "price_entity": {
+          "name": "Hintasensori",
+          "description": "Nordpool-sensori, jossa raw_today/raw_tomorrow."
+        },
+        "program_entity": {
+          "name": "WashData-ohjelmasensori",
+          "description": "WashData 'Profiilin … syklimäärä' -sensori."
+        },
+        "duration_minutes": {
+          "name": "Kesto",
+          "description": "Käytetään, jos ohjelmasensoria ei anneta."
+        },
+        "energy_kwh": {
+          "name": "Energia",
+          "description": "Käytetään, jos ohjelmasensoria ei anneta."
+        },
+        "earliest_start": {
+          "name": "Aikaisin aloitus",
+          "description": "Oletus: nyt."
+        },
+        "latest_finish": {
+          "name": "Viimeistään valmis",
+          "description": "Oletus: niin pitkälle kuin hinnat tiedetään."
+        },
+        "step_minutes": {
+          "name": "Väli",
+          "description": "Minuutit testattujen aloitusaikojen välillä."
+        }
+      }
+    }
+  }
+}

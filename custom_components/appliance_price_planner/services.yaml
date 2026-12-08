@@ -1,0 +1,29 @@
+find_best_start:
+  fields:
+    price_entity:
+      required: true
+      example: sensor.nordpool_kwh_fi_eur_3_10_0255
+      selector:
+        entity:
+          domain: sensor
+    program_entity:
+      selector:
+        entity:
+          integration: ha_washdata
+          domain: sensor
+    duration_minutes:
+      selector:
+        number: {min: 1, max: 1440, unit_of_measurement: min}
+    energy_kwh:
+      selector:
+        number: {min: 0.01, max: 20, step: 0.01, unit_of_measurement: kWh}
+    earliest_start:
+      selector:
+        time:
+    latest_finish:
+      selector:
+        time:
+    step_minutes:
+      default: 5
+      selector:
+        number: {min: 1, max: 60, unit_of_measurement: min}

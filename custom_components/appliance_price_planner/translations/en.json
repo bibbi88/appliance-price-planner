@@ -1,0 +1,122 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add appliance",
+        "data": {
+          "name": "Name",
+          "price_entity": "Electricity price sensor (Nordpool)",
+          "washdata_device": "WashData device (optional)",
+          "earliest_start": "Earliest start",
+          "latest_finish": "Latest finish",
+          "step_minutes": "Search step"
+        },
+        "data_description": {
+          "washdata_device": "Programs and their learned power curves are read from this WashData appliance. Leave empty to use manual length and energy."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Appliance settings",
+        "data": {
+          "price_entity": "Electricity price sensor (Nordpool)",
+          "washdata_device": "WashData device (optional)",
+          "step_minutes": "Search step"
+        },
+        "data_description": {
+          "washdata_device": "Programs and their learned power curves are read from this WashData appliance. Leave empty to use manual length and energy."
+        }
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "program": {
+        "name": "Program"
+      }
+    },
+    "time": {
+      "earliest_start": {
+        "name": "Earliest start"
+      },
+      "latest_finish": {
+        "name": "Latest finish"
+      }
+    },
+    "number": {
+      "manual_duration": {
+        "name": "Manual program length"
+      },
+      "manual_energy": {
+        "name": "Manual program energy"
+      }
+    },
+    "sensor": {
+      "best_start": {
+        "name": "Best start"
+      },
+      "best_finish": {
+        "name": "Best finish"
+      },
+      "start_delay": {
+        "name": "Start delay"
+      },
+      "estimated_cost": {
+        "name": "Estimated cost"
+      },
+      "cost_at_earliest": {
+        "name": "Cost if started at earliest"
+      },
+      "savings": {
+        "name": "Savings"
+      },
+      "program_energy": {
+        "name": "Program energy"
+      }
+    },
+    "binary_sensor": {
+      "start_now": {
+        "name": "Start now"
+      }
+    }
+  },
+  "services": {
+    "find_best_start": {
+      "name": "Find best start",
+      "description": "Calculate the cheapest start time for a program and return the result.",
+      "fields": {
+        "price_entity": {
+          "name": "Price sensor",
+          "description": "Nordpool sensor with raw_today/raw_tomorrow."
+        },
+        "program_entity": {
+          "name": "WashData program sensor",
+          "description": "A WashData 'Profile … Count' sensor."
+        },
+        "duration_minutes": {
+          "name": "Duration",
+          "description": "Used when no program sensor is given."
+        },
+        "energy_kwh": {
+          "name": "Energy",
+          "description": "Used when no program sensor is given."
+        },
+        "earliest_start": {
+          "name": "Earliest start",
+          "description": "Default: now."
+        },
+        "latest_finish": {
+          "name": "Latest finish",
+          "description": "Default: end of known prices."
+        },
+        "step_minutes": {
+          "name": "Step",
+          "description": "Minutes between tested start times."
+        }
+      }
+    }
+  }
+}
